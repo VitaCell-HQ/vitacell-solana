@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f8f4e9;
+  --ink: #0a0a0a;
+  --neon: #39ff14;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--neon);
+  color: var(--ink);
+}
+
+@layer components {
+  /* Reusable brutal tile: thick black border + hard offset shadow */
+  .brutal-tile {
+    @apply border-4 border-ink bg-cream-soft shadow-brutal;
+  }
+
+  .brutal-tile-sm {
+    @apply border-4 border-ink bg-cream-soft shadow-brutal-sm;
+  }
+
+  /* Primary neon CTA button */
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 border-4 border-ink bg-neon px-6 py-3
+           font-display text-base uppercase tracking-wider text-ink shadow-brutal-sm
+           transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5
+           hover:shadow-brutal active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
+
+  /* Outline / secondary button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-4 border-ink bg-cream-soft px-6 py-3
+           font-display text-base uppercase tracking-wider text-ink shadow-brutal-sm
+           transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5
+           hover:shadow-brutal active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
+
+  /* Section heading — heavy condensed display */
+  .h-display {
+    @apply font-display uppercase leading-[0.92] tracking-tight;
+  }
+}
+
+/* Dotted grain texture for hero backdrop */
+.bg-grain {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Hide scrollbar on marquee track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
